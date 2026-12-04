@@ -12,14 +12,14 @@
 <style>
 :root{--navy:#132634;--sky:#86BBDB;--off:#F4F7FA;--slate:#647985;--card:#1a3243;--line:#264256}
 *{box-sizing:border-box}
-body{margin:0;background:var(--navy);color:var(--off);font-family:Cairo,system-ui,sans-serif;min-height:100vh}
-.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+html{-webkit-text-size-adjust:100%}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{margin:0;overflow-wrap:anywhere;background:var(--navy);color:var(--off);font-family:Cairo,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px calc(60px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.3px;direction:ltr}
 h1 span{color:var(--sky)}
 .sub{color:var(--slate);font-size:14px}
-.btn{background:var(--sky);color:var(--navy);border:0;border-radius:12px;padding:11px 20px;font:700 15px Cairo;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
+.btn{min-height:46px;white-space:nowrap;background:var(--sky);color:var(--navy);border:0;border-radius:12px;padding:11px 20px;font:700 15px Cairo;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.55;cursor:default}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#e58b8b;color:#132634;font-weight:700;padding:11px 18px;border-radius:12px;z-index:9;max-width:90vw;text-align:center}
 .ghost{background:transparent;color:var(--slate);border:1px solid var(--line)}
 .ghost:hover{color:var(--off)}
 input{background:var(--navy);border:1px solid var(--line);color:var(--off);border-radius:12px;padding:11px 14px;font:600 16px Cairo;width:100%;outline:none}
@@ -27,11 +27,11 @@ input:focus{border-color:var(--sky)}
 input::placeholder{color:var(--slate)}
 .monthbar{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:16px}
 .monthbar b{font-size:18px;min-width:150px;text-align:center}
-.arrow{background:var(--card);color:var(--sky);border:1px solid var(--line);width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.arrow{flex:none;background:var(--card);color:var(--sky);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 .top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .card label{display:block;color:var(--slate);font-size:14px;margin-bottom:8px}
-.salary{display:flex;gap:8px}
+.salary{display:flex;gap:8px}.salary input{min-width:0;flex:1}.salary .btn{flex:none}
 .salary .btn{padding:11px 16px}
 .bal .num{font-size:38px;font-weight:800;color:var(--sky);line-height:1.2}
 .bal .num.neg{color:#e58b8b}
@@ -43,20 +43,20 @@ table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card
 th{background:#16303f;color:var(--slate);font-weight:600;font-size:13px;text-align:right;padding:13px 16px}
 td{padding:14px 16px;border-top:1px solid var(--line)}
 tbody tr:hover{background:#1e3a4d}
-td.amt{font-weight:700;color:var(--sky);white-space:nowrap}
+td.amt{font-weight:700;color:var(--sky);white-space:nowrap}td.it{max-width:0;width:40%}
 td.date{color:var(--slate);font-size:14px}
-.del{background:none;border:0;color:var(--slate);cursor:pointer;font-size:18px}
+.del{background:none;border:0;color:var(--slate);cursor:pointer;font-size:18px;width:44px;height:44px;border-radius:50%}
 .del:hover{color:#e58b8b}
 .empty{text-align:center;color:var(--slate);padding:34px}
 .total{display:flex;justify-content:space-between;padding:14px 4px;color:var(--slate)}
 .total b{color:var(--off)}
-#login{max-width:380px;margin:12vh auto;text-align:center}
+#login{max-width:380px;margin:12vh auto 0;padding:0 20px;text-align:center}
 #login input{margin-bottom:10px;direction:ltr;text-align:left}
 #login .btn{width:100%;margin-top:4px}
 .err{color:#e58b8b;font-size:14px;min-height:20px;margin-top:8px}
 .link{color:var(--sky);cursor:pointer;font-size:14px;margin-top:14px;display:inline-block}
 .demo{background:#1e3a4d;color:var(--sky);text-align:center;font-size:13px;padding:6px}
-@media(max-width:640px){.top{grid-template-columns:1fr}.add{grid-template-columns:1fr 1fr}.add input:first-child{grid-column:1/3}.add .btn{grid-column:1/3}th,td{padding:12px 10px}td.date{font-size:12px}.bal .num{font-size:32px}}
+@media(max-width:640px){.top{grid-template-columns:1fr}.add{grid-template-columns:1fr 1fr}.add input:first-child{grid-column:1/3}.add .btn{grid-column:1/3}th,td{padding:12px 10px}td.date{font-size:12px}.bal .num{font-size:32px}.wrap{padding-inline:12px}.card{padding:16px}h1{font-size:22px}}@media(max-width:360px){th,td{padding:10px 6px}.del{width:38px}td.amt{font-size:14px}}
 </style>
 </head>
 <body>
@@ -64,7 +64,7 @@ td.date{color:var(--slate);font-size:14px}
 <div id="login" hidden>
   <h1>Svlvh <span>Accounts</span></h1>
   <p class="sub" id="ltitle">سجّل دخولك</p>
-  <input id="em" type="email" placeholder="Email" autocomplete="email">
+  <input id="em" type="email" placeholder="Email" autocomplete="email" inputmode="email" autocapitalize="none">
   <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
   <button class="btn" id="lgo">دخول</button>
   <div class="err" id="lerr"></div>
@@ -75,17 +75,17 @@ td.date{color:var(--slate);font-size:14px}
     <div><h1>Svlvh <span>Accounts</span></h1><div class="sub">مصاريفي الشخصية</div></div>
     <button class="btn ghost" id="out">خروج</button>
   </header>
-  <div class="monthbar"><button class="arrow" id="next">›</button><b id="mlabel"></b><button class="arrow" id="prev">‹</button></div>
+  <div class="monthbar"><button class="arrow" id="prev" aria-label="الشهر السابق">›</button><b id="mlabel"></b><button class="arrow" id="next" aria-label="الشهر التالي">‹</button></div>
   <div class="top">
     <div class="card"><label>مرتب الشهر</label>
-      <div class="salary"><input id="salary" type="number" inputmode="decimal" placeholder="0"><button class="btn" id="ssave">حفظ</button></div></div>
+      <div class="salary"><input id="salary" type="text" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="done"><button class="btn" id="ssave">حفظ</button></div></div>
     <div class="card bal"><label>الرصيد المتبقي</label><div class="num" id="bal">0</div>
       <div class="meta" id="meta"></div><div class="bar"><i id="barfill" style="width:0"></i></div></div>
   </div>
   <div class="add">
-    <input id="item" placeholder="البند (مواصلات، أكل، نت…)">
-    <input id="amount" type="number" inputmode="decimal" placeholder="المبلغ">
-    <div class="dw"><input id="date" type="text" inputmode="numeric" placeholder="يوم/شهر/سنة" maxlength="10"><button type="button" class="cal" id="cal" title="تقويم"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86BBDB" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><input id="dpick" type="date" tabindex="-1"></div>
+    <input id="item" placeholder="البند (مواصلات، أكل، نت…)" maxlength="60" autocomplete="off" enterkeyhint="next">
+    <input id="amount" type="text" inputmode="decimal" placeholder="المبلغ" autocomplete="off" enterkeyhint="done">
+    <div class="dw"><input id="date" type="text" inputmode="numeric" autocomplete="off" placeholder="يوم/شهر/سنة" maxlength="10"><button type="button" class="cal" id="cal" title="تقويم"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86BBDB" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><input id="dpick" type="date" tabindex="-1"></div>
     <button class="btn" id="addbtn">إضافة</button>
   </div>
   <table><thead><tr><th>البند</th><th>المبلغ</th><th>التاريخ</th><th></th></tr></thead><tbody id="rows"></tbody></table>
@@ -100,55 +100,87 @@ const DEMO=!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY);
 const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2})+" ج.م";
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let cur=today().slice(0,7), salary=0, expenses=[], sb=null, signup=false;
+let cur=today().slice(0,7), salary=0, expenses=[], sb=null, signup=false, reqId=0;
+const AD="٠١٢٣٤٥٦٧٨٩",PD="۰۱۲۳۴۵۶۷۸۹";
+const norm=t=>String(t).replace(/[٠-٩]/g,c=>AD.indexOf(c)).replace(/[۰-۹]/g,c=>PD.indexOf(c)).replace(/[٫،,]/g,".").replace(/[٬\s]/g,"").replace(/[\/－]/g,"/");
+const num=t=>{const v=parseFloat(norm(t));return isFinite(v)?v:NaN};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():"x"+Date.now()+Math.random().toString(16).slice(2));
+const ld=()=>JSON.parse(localStorage.svlvh||'{"s":{},"e":[]}');
 
-// ---- data layer ----
 const store={
  async load(m){
-  if(DEMO){const d=JSON.parse(localStorage.svlvh||'{"s":{},"e":[]}');
-   return {salary:d.s[m]||0,expenses:d.e.filter(x=>x.spent_on.startsWith(m)).sort((a,b)=>b.spent_on.localeCompare(a.spent_on))}}
+  if(DEMO){const d=ld();return {salary:d.s[m]||0,expenses:d.e.filter(x=>x.spent_on.startsWith(m))}}
   const [s,e]=await Promise.all([
    sb.from("settings").select("salary").eq("month",m).maybeSingle(),
-   sb.from("expenses").select("*").gte("spent_on",m+"-01").lt("spent_on",nextM(m)+"-01").order("spent_on",{ascending:false}).order("created_at",{ascending:false})]);
+   sb.from("expenses").select("*").gte("spent_on",m+"-01").lt("spent_on",nextM(m)+"-01").limit(2000)]);
   if(s.error||e.error) throw (s.error||e.error);
   return {salary:s.data?+s.data.salary:0,expenses:e.data}},
  async setSalary(m,v){
-  if(DEMO){const d=JSON.parse(localStorage.svlvh||'{"s":{},"e":[]}');d.s[m]=v;localStorage.svlvh=JSON.stringify(d);return}
-  const r=await sb.from("settings").upsert({month:m,salary:v,user_id:(await sb.auth.getUser()).data.user.id});if(r.error)throw r.error},
+  if(DEMO){const d=ld();d.s[m]=v;localStorage.svlvh=JSON.stringify(d);return}
+  const u=(await sb.auth.getUser()).data.user;if(!u)throw new Error("انتهت الجلسة، سجل دخول تاني");
+  const r=await sb.from("settings").upsert({month:m,salary:v,user_id:u.id});if(r.error)throw r.error},
  async add(x){
-  if(DEMO){const d=JSON.parse(localStorage.svlvh||'{"s":{},"e":[]}');x.id=Date.now();d.e.push(x);localStorage.svlvh=JSON.stringify(d);return}
+  if(DEMO){const d=ld();d.e.push(x);localStorage.svlvh=JSON.stringify(d);return}
   const r=await sb.from("expenses").insert(x);if(r.error)throw r.error},
  async del(id){
-  if(DEMO){const d=JSON.parse(localStorage.svlvh);d.e=d.e.filter(x=>x.id!=id);localStorage.svlvh=JSON.stringify(d);return}
+  if(DEMO){const d=ld();d.e=d.e.filter(x=>x.id!=id);localStorage.svlvh=JSON.stringify(d);return}
   const r=await sb.from("expenses").delete().eq("id",id);if(r.error)throw r.error}
 };
 function nextM(m){let [y,mo]=m.split("-").map(Number);mo++;if(mo>12){mo=1;y++}return y+"-"+String(mo).padStart(2,"0")}
 function prevM(m){let [y,mo]=m.split("-").map(Number);mo--;if(mo<1){mo=12;y--}return y+"-"+String(mo).padStart(2,"0")}
 
-// ---- UI ----
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function refresh(){
- try{const r=await store.load(cur);salary=r.salary;expenses=r.expenses}catch(e){alert("مشكلة في الاتصال بالـ database: "+e.message);return}
+function dmy(iso){const [y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
+function parseDmy(t){const m=norm(t).match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;return y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+
+function render(){
+ expenses.sort((a,b)=>b.spent_on.localeCompare(a.spent_on)||String(b.created_at||"").localeCompare(String(a.created_at||"")));
  const [y,m]=cur.split("-");$("mlabel").textContent=MONTHS[+m-1]+" "+y;
- $("salary").value=salary||"";
+ if(document.activeElement!==$("salary"))$("salary").value=salary||"";
  const spent=expenses.reduce((a,x)=>a+Number(x.amount),0), bal=salary-spent;
  $("bal").textContent=fmt(bal);$("bal").classList.toggle("neg",bal<0);
  $("meta").textContent=salary?`من مرتب ${fmt(salary)}`:"حط مرتب الشهر ده الأول";
  $("barfill").style.width=salary?Math.min(100,spent/salary*100)+"%":"0";
  $("spent").textContent=fmt(spent);
- $("rows").innerHTML=expenses.length?expenses.map(x=>`<tr><td>${esc(x.item)}</td><td class="amt">${fmt(x.amount)}</td><td class="date">${dmy(x.spent_on)}</td><td><button class="del" data-id="${x.id}" title="حذف">✕</button></td></tr>`).join(""):`<tr><td colspan="4" class="empty">مفيش مصروفات الشهر ده لسه</td></tr>`;
+ $("rows").innerHTML=expenses.length?expenses.map(x=>`<tr><td class="it">${esc(x.item)}</td><td class="amt">${fmt(x.amount)}</td><td class="date">${dmy(x.spent_on)}</td><td><button class="del" data-id="${x.id}" aria-label="حذف">✕</button></td></tr>`).join(""):`<tr><td colspan="4" class="empty">مفيش مصروفات الشهر ده لسه</td></tr>`;
 }
-$("ssave").onclick=async()=>{await store.setSalary(cur,parseFloat($("salary").value)||0);refresh()};
-$("addbtn").onclick=async()=>{
- const item=$("item").value.trim(),amount=parseFloat($("amount").value),date=parseDmy($("date").value);
- if(!date){$('date').style.borderColor='#e58b8b';return}$('date').style.borderColor='';if(!item||!(amount>=0)){return}
- await store.add({item,amount,spent_on:date});$("item").value="";$("amount").value="";$("date").value=dmy(date);
- if(date.slice(0,7)!==cur)cur=date.slice(0,7);refresh()};
-$("rows").onclick=async e=>{const b=e.target.closest(".del");if(b&&confirm("تحذف المصروف ده؟")){await store.del(b.dataset.id);refresh()}};
-$("prev").onclick=()=>{cur=prevM(cur);refresh()};
-$("next").onclick=()=>{cur=nextM(cur);refresh()};
-function dmy(iso){const [y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
-function parseDmy(t){const m=t.trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return null;return y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+async function refresh(){
+ const my=++reqId, month=cur;
+ $("rows").style.opacity=.5;
+ try{const r=await store.load(month);if(my!==reqId)return;salary=r.salary;expenses=r.expenses}
+ catch(e){if(my===reqId){toast("مشكلة في الاتصال، جرب تاني");$("rows").style.opacity=1}return}
+ $("rows").style.opacity=1;render()}
+function go(m){cur=m;salary=0;expenses=[];render();refresh()}
+
+async function saveSalary(){
+ const v=num($("salary").value);if(!(v>=0)){$("salary").style.borderColor="#e58b8b";return}
+ $("salary").style.borderColor="";salary=v;render();$("salary").blur();
+ try{await store.setSalary(cur,v)}catch(e){toast("المرتب ماتحفظش، جرب تاني");refresh()}}
+$("ssave").onclick=saveSalary;
+$("salary").onkeydown=e=>{if(e.key==="Enter")saveSalary()};
+let adding=false;
+async function addExpense(){
+ if(adding)return;
+ const item=$("item").value.trim(),amount=num($("amount").value),date=parseDmy($("date").value);
+ $("date").style.borderColor=date?"":"#e58b8b";$("item").style.borderColor=item?"":"#e58b8b";$("amount").style.borderColor=amount>=0?"":"#e58b8b";
+ if(!date||!item||!(amount>=0))return;
+ adding=true;$("addbtn").disabled=true;
+ const x={id:uid(),item,amount,spent_on:date,created_at:new Date().toISOString()};
+ $("item").value="";$("amount").value="";$("date").value=dmy(date);
+ const mo=date.slice(0,7);
+ if(mo!==cur){cur=mo;salary=0;expenses=[];}
+ expenses.push(x);render();$("item").focus();
+ try{await store.add(x);if(mo!==cur||salary===0)refresh()}
+ catch(e){expenses=expenses.filter(y=>y.id!==x.id);render();toast("المصروف ماتسجلش، جرب تاني")}
+ adding=false;$("addbtn").disabled=false}
+$("addbtn").onclick=addExpense;
+["item","amount","date"].forEach(id=>$(id).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addExpense()}});
+$("rows").onclick=async e=>{const b=e.target.closest(".del");if(!b||!confirm("تحذف المصروف ده؟"))return;
+ const id=b.dataset.id;expenses=expenses.filter(x=>String(x.id)!==id);render();
+ try{await store.del(id)}catch(err){toast("الحذف ماتمش، جرب تاني");refresh()}};
+$("prev").onclick=()=>go(prevM(cur));
+$("next").onclick=()=>go(nextM(cur));
 $("date").value=dmy(today());
 $("cal").onclick=()=>{const p=$("dpick");p.value=parseDmy($("date").value)||today();try{p.showPicker()}catch(e){p.focus()}};
 $("dpick").onchange=e=>{if(e.target.value)$("date").value=dmy(e.target.value)};
@@ -159,14 +191,24 @@ async function init(){
  sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
  const {data}=await sb.auth.getSession();
  if(data.session)show();else $("login").hidden=false;
- $("lgo").onclick=async()=>{
+ const LERR={"Invalid login credentials":"الإيميل أو الباسورد غلط","Email not confirmed":"لازم تأكد الإيميل الأول","User already registered":"الحساب ده موجود، سجّل دخول","Signups not allowed for this email":"التسجيل مقفول","Signup is disabled":"التسجيل مقفول"};
+ async function doLogin(){
+  if($("lgo").disabled)return;
   $("lerr").textContent="";
   const cred={email:$("em").value.trim(),password:$("pw").value};
-  const r=signup?await sb.auth.signUp(cred):await sb.auth.signInWithPassword(cred);
-  if(r.error)return $("lerr").textContent=r.error.message;
-  if(!r.data.session)return $("lerr").textContent="اتبعتلك إيميل تأكيد، أكده وارجع سجل دخول.";
-  show()};
- $("ltoggle").onclick=()=>{signup=!signup;$("ltitle").textContent=signup?"أنشئ حسابك":"سجّل دخولك";$("lgo").textContent=signup?"إنشاء حساب":"دخول";$("ltoggle").textContent=signup?"عندك حساب؟ سجّل دخول":"أول مرة؟ أنشئ حساب"};
+  if(!cred.email||!cred.password){$("lerr").textContent="اكتب الإيميل والباسورد";return}
+  $("lgo").disabled=true;
+  try{
+   const r=signup?await sb.auth.signUp(cred):await sb.auth.signInWithPassword(cred);
+   if(r.error){$("lerr").textContent=LERR[r.error.message]||r.error.message;return}
+   if(!r.data.session){$("lerr").textContent="اتبعتلك إيميل تأكيد، أكده وارجع سجل دخول.";return}
+   show();
+  }catch(e){$("lerr").textContent="مفيش اتصال، جرب تاني"}
+  finally{$("lgo").disabled=false}}
+ $("lgo").onclick=doLogin;
+ $("pw").onkeydown=$("em").onkeydown=e=>{if(e.key==="Enter")doLogin()};
+ sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"){$("app").hidden=true;$("login").hidden=false}});
+ $("ltoggle").onclick=()=>{signup=!signup;$("pw").autocomplete=signup?"new-password":"current-password";$("ltitle").textContent=signup?"أنشئ حسابك":"سجّل دخولك";$("lgo").textContent=signup?"إنشاء حساب":"دخول";$("ltoggle").textContent=signup?"عندك حساب؟ سجّل دخول":"أول مرة؟ أنشئ حساب"};
  $("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
 }
 $("out").onclick=()=>location.reload();
